@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Fragging | Server #1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="brand">
+<div class="mark">⊕</div>
+<div><strong>Fragging Match</strong><small>Server #1 · V6.1</small></div></div>
+<div class="top-label">Online Training / TF2 </div></header>
+<main>
+<section class="arena-panel">
+<div class="arena-heading">
+<div><small>Current arena</small><strong id="modernMap">Industrial yard</strong></div><span class="weapon-chip" id="modernWeapon">Australium Scattergun</span></div>
+<div class="stats">
+<div class="stat"><span>Hits</span><b id="hits">0</b></div>
+<div class="stat"><span>Accuracy</span><b id="accuracy">—</b></div>
+<div class="stat"><span>Shots</span><b id="shots">0</b></div>
+<div class="stat"><span>Streak</span><b id="streak">0</b></div>
+<div class="stat"><span>Time left</span><b id="time">60.0</b></div></div>
+<div id="viewport" tabindex="0" aria-label="First person aiming arena"><canvas id="game"></canvas>
+<div id="compatControls" hidden aria-label="Compatibility controls">
+<button id="compatFire" type="button">Fire</button>
+<button id="compatScope" type="button">Scope</button>
+<button id="compatJump" type="button">Jump</button>
+<button id="compatReload" type="button">Reload</button>
+<button id="compatPause" type="button">Pause</button></div>
+<button id="focusExit" type="button" hidden>Exit expanded view</button>
+<div class="mini-hud"><span id="miniScore">HITS 0 · ACC —</span><span id="miniTime">60.0</span></div>
+<div id="overlay" class="overlay">
+<div class="overlay-inner">
+<div id="eyebrow" class="eyebrow">Fragging // 01</div>
+<h1 id="overlayTitle">Ready?</h1>
+<p id="overlayText">Track moving targets, dodge incoming fire and sharpen your movement. Choose your weapon and arena in Range settings. Every five eliminations drops a health pack.</p>
+<div id="results" class="results" hidden></div>
+<div id="lockNote" role="status"></div>
+<p id="compatModeNote"></p>
+<button id="start" class="primary">Enter</button>
+<button id="resume" class="secondary" hidden>Resume</button></div></div></div>
+<div class="bottom">
+<div class="keys"><span><kbd>Mouse</kbd> Aim</span><span><kbd>LMB</kbd> Shoot</span><span><kbd>W A S D</kbd> Move</span><span><kbd>Space</kbd> Jump / double jump</span><span><kbd>Ctrl / C</kbd> Crouch</span><span><kbd>R</kbd> Reload</span><span><kbd>Esc</kbd> Pause</span></div>
+<div class="actions">
+<button id="restart">Restart</button>
+<button id="fullscreen">Fullscreen</button></div></div>
+</section>
+<aside class="side">
+<div class="settings-head">
+<h2>Frag settings</h2>
+<p>Configuration.</p></div>
+<div class="settings-tabs" role="tablist" aria-label="Settings categories">
+<button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="true" tabindex="0">Practice</button>
+<button type="button" role="tab" id="tab-combat" aria-controls="panel-combat" aria-selected="false" tabindex="-1">Enemies</button>
+<button type="button" role="tab" id="tab-movement" aria-controls="panel-movement" aria-selected="false" tabindex="-1">Movement</button>
+<button type="button" role="tab" id="tab-interface" aria-controls="panel-interface" aria-selected="false" tabindex="-1">Interface</button>
+<button type="button" role="tab" id="tab-assets" aria-controls="panel-assets" aria-selected="false" tabindex="-1">Assets</button></div>
+<div class="settings-body">
+<div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
+<div class="section">
+<h3>Set</h3>
+<div class="field">
+<label for="weapon">Weapons</label>
+<select id="weapon">
+<option value="stock">Australium Scattergun</option>
+<option value="fan">Force-A-Nature</option>
+<option value="panic">Panic Attack</option>
+<option value="machina">Machina</option>
+<option value="kunai">Conniver’s Kunai</option>
+<option value="baby">Baby Face’s Blaster</option>
+<option value="revolver">Revolver</option>
+<option value="ambassador">Ambassador</option>
+<option value="flare">Flare Gun</option>
+<option value="shortstop">Shortstop</option>
+<option value="sniper">Sniper Rifle</option></select>
+<p class="hint" id="weaponHint"></p>
+<label class="check"><input id="infiniteAmmo" type="checkbox" checked> Refill reserve ammo when empty</label>
+<p class="hint">Shotguns carries 32 shells; revolvers carries 24 rounds; Sniper Rifle and Machina have 25 rounds; Flare Gun has 16 flares. Disable for finite ammo.</p></div>
+<div class="field">
+<label for="map">Arena geometry</label>
+<select id="map">
+<option value="yard">Industrial yard</option>
+<option value="boxes">Crate course</option>
+<option value="flat">Open range</option>
+<option value="fort">Two Forts</option>
+<option value="sniper">Longshot</option>
+<option value="warehouse">Warehouse</option>
+<option value="parkour">Two Forts</option></select>
+<p class="hint" id="mapHint"></p></div>
+<div class="field">
+<label for="mode">Target movement</label>
+<select id="mode">
+<option value="strafe">Strafe</option>
+<option value="flick">stationary</option>
+<option value="jump">Realistic</option>
+<option value="chaos">Erratic</option>
+<option value="mixed">Mixed</option></select></div>
+<div class="field">
+<label for="duration">Session length</label>
+<select id="duration">
+<option value="30">30 seconds</option>
+<option value="60" selected>60 seconds</option>
+<option value="120">120 seconds</option>
+<option value="0">Unlimited practice</option></select></div>
+<div class="field">
+<label class="range-label" for="count">Active targets <output id="countOut"></output></label><input id="count" type="range" min="1" max="8" step="1" value="1"></div>
+<div class="field">
+<label class="range-label" for="speed">Target speed <output id="speedOut"></output></label><input id="speed" type="range" min="0.5" max="3" step="0.1" value="1"></div>
+<div class="field">
+<label class="range-label" for="size">Target size <output id="sizeOut"></output></label><input id="size" type="range" min="0.35" max="2" step="0.05" value="1"></div>
+<div class="field">
+<label for="targetHP">Target health (HP)</label><input id="targetHP" type="number" min="1" max="10000" step="1" value="150">
+<p class="hint">125 default · 125 Scout · 200 Soldier · 300 Heavy. Applies to all weapons.</p></div>
+<div class="field">
+<label for="shape">Target shape</label>
+<select id="shape">
+<option value="orb">Chud</option>
+<option value="bot">Chad</option></select></div></div>
+</div>
+<div id="panel-combat" role="tabpanel" aria-labelledby="tab-combat" hidden>
+<div class="section">
+<h3>Enemy combat</h3>
+<label class="check"><input id="hostile" type="checkbox" checked> Targets shoot back</label>
+<label class="check"><input id="enemyShotgun" type="checkbox"> Enemy shotgun volleys</label>
+<p class="hint">Shotguns fire ten spread pellets, each volley can deal at most one health.</p>
+<p class="hint">Dodge single bulllets. Your weapon determines your maximum health.</p>
+<div class="field">
+<label for="enemyRate">Bot shot cooldown</label>
+<select id="enemyRate">
+<option value="relaxed">Relaxed · 1.2–2.0s</option>
+<option value="normal">Normal · 0.62–1.05s</option>
+<option value="fast">Fast · 0.40–0.70s</option>
+<option value="rapid">Rapid · 0.25–0.45s</option>
+<option value="custom">Custom interval</option></select></div>
+<div class="field" id="customRateBox">
+<label class="range-label" for="customRate">Custom cooldown <output id="customRateOut"></output></label><input id="customRate" type="range" min="0.15" max="3" step="0.05" value="0.6"></div>
+<label class="check"><input id="fixedRate" type="checkbox"> Fixed cadence (no random variation)</label>
+<p class="hint">Intervals are per target; multiple targets scale the interval by √count. Cover still prevents shots.</p></div></div>
+<div id="panel-movement" role="tabpanel" aria-labelledby="tab-movement" hidden>
+<div class="section">
+<h3>Player movement</h3>
+<div class="field">
+<label for="player">Player class</label>
+<select id="player">
+<option value="scout">Scout — 400 HU/s, double jump</option>
+<option value="standard">Standard — 300 HU/s, single jump</option></select></div>
+<div class="field">
+<label class="range-label" for="playerSpeed">Movement speed <output id="playerSpeedOut"></output></label><input id="playerSpeed" type="range" min="0.5" max="1.5" step="0.05" value="1"></div></div>
+<div class="section">
+<h3>Movement &amp; keybinds</h3>
+<div id="bindList"></div>
+<button id="resetBinds" style="width:100%;margin-top:8px">Reset keybinds</button>
+<p class="hint" id="bindHint">Click a key to change it. Esc cancels. Fire, scope, pause and keyboard turning are also rebindable.</p></div></div>
+<div id="panel-interface" role="tabpanel" aria-labelledby="tab-interface" hidden>
+<div class="section">
+<h3>Mouse &amp; view</h3>
+<div class="field">
+<label for="inputMode">Input mode</label>
+<select id="inputMode">
+<option value="auto">Automatic (recommended)</option>
+<option value="locked">Desktop mouse capture</option>
+<option value="trackpad">iPad / trackpad</option>
+<option value="drag">Drag / touchscreen aim</option></select>
+<p class="hint" id="inputHint">Automatic uses compatibility mode on iPad and falls back if mouse capture fails.</p></div>
+<div class="field">
+<label for="trackpadGain" class="range-label">Trackpad / swipe sensitivity <output id="trackpadGainOut"></output></label><input id="trackpadGain" type="range" min="0.5" max="8" step="0.25" value="2.5"></div>
+<div class="field">
+<label for="renderQuality">Graphics resolution</label>
+<select id="renderQuality">
+<option value="auto">Automatic</option>
+<option value="low">Low · 0.75×</option>
+<option value="medium">Medium · 1×</option>
+<option value="high">High · up to 2×</option></select>
+<p class="hint">Lower resolution may improve performance on iPad.</p></div>
+<div class="field">
+<label for="sens">TF2 sensitivity <input id="sens" type="number" min="0.1" max="30" step="0.01" value="3"></label><input id="sensRange" aria-label="Mouse sensitivity" type="range" min="0.1" max="10" step="0.01" value="3">
+<p class="hint">Use your in-game sensitivity. Default Source yaw: 0.022° per mouse count.</p></div>
+<div class="field">
+<label class="range-label" for="fov">TF2-style FOV <output id="fovOut"></output></label><input id="fov" type="range" min="60" max="90" value="90" step="1"></div>
+<div class="field">
+<label for="crosshair">Crosshair</label>
+<select id="crosshair">
+<option value="cross">Classic cross</option>
+<option value="dot">Small dot</option>
+<option value="ring">Circle + dot</option>
+<option value="plus">Solid plus</option>
+<option value="smallcross">Small cross</option>
+<option value="t">T-shaped</option>
+<option value="x">Diagonal X</option>
+<option value="diamond">Diamond</option>
+<option value="ringonly">Circle only</option>
+<option value="brackets">Square brackets</option>
+<option value="tf2">TF2-style segmented</option>
+<option value="none">None</option></select></div>
+<div class="field">
+<label class="range-label" for="crossSize">Crosshair size <output id="crossSizeOut"></output></label><input id="crossSize" type="range" min="0.5" max="2.5" step="0.1" value="1"></div>
+<div class="field">
+<label for="color">Crosshair color</label>
+<select id="color">
+<option value="#a9ff87">Green</option>
+<option value="#ffffff">White</option>
+<option value="#ff7777">Red</option>
+<option value="#70eaff">Cyan</option>
+<option value="#f9db6e">Yellow</option></select></div>
+<label class="check"><input id="invert" type="checkbox"> Invert mouse Y</label>
+<label class="check"><input id="sound" type="checkbox" checked> Hit &amp; shot sounds</label>
+<div class="field">
+<label for="hitSound">Hit sound</label>
+<select id="hitSound">
+<option value="classic">Classic rising beep</option>
+<option value="ding">Ding</option>
+<option value="bell">Bell</option>
+<option value="metal">Metal ping</option>
+<option value="arcade">Arcade</option>
+<option value="click">Click</option>
+<option value="bass">Bass thud</option>
+<option value="none">Off</option></select>
+<button id="previewHit" style="width:100%;margin-top:6px">Preview hit sound</button></div>
+<div class="field">
+<label class="range-label" for="hitVolume">Hit sound volume <output id="hitVolumeOut"></output></label><input id="hitVolume" type="range" min="0" max="1" step="0.05" value="0.7"></div>
+<label class="check"><input id="effects" type="checkbox" checked> Hit markers &amp; particles</label>
+<button id="resetSettings" style="width:100%">Restore defaults</button>
+<div class="best"><span>Best hits · current setup</span><b id="best">0</b></div>
+<p class="hint">Settings and records are saved in this browser when supported.</p></div></div>
+<div id="panel-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
+<div class="section">
+<h3>Weapon models</h3>
+<label class="check"><input id="viewmodel" type="checkbox"> Weapon viewmodel (no arms)</label>
+<div class="field">
+<label for="modelSlot">Model to replace</label>
+<select id="modelSlot">
+<option value="stock">Australium Scattergun</option>
+<option value="fan">Force-A-Nature</option>
+<option value="panic">Panic Attack</option>
+<option value="machina">Machina</option>
+<option value="kunai">Conniver’s Kunai</option>
+<option value="baby">Baby Face’s Blaster</option>
+<option value="revolver">Revolver</option>
+<option value="ambassador">Ambassador</option>
+<option value="flare">Flare Gun</option>
+<option value="shortstop">Shortstop</option>
+<option value="sniper">Sniper Rifle</option></select></div>
+<div class="field">
+<label for="modelAxis">Mesh forward axis</label>
+<select id="modelAxis">
+<option value="auto">GLB auto orientation</option>
+<option value="yforward">GLB (+Y, -Z up)</option>
+<option value="source" selected>Source SMD (+X, Z up)</option>
+<option value="obj">OBJ (-Z, Y up)</option>
+<option value="plusz">OBJ (+Z, Y up)</option>
+<option value="minusx">Source (-X, Z up)</option></select></div>
+<div class="field">
+<label for="meshFile">Local weapon mesh (.glb / .smd / .obj)</label><input id="meshFile" type="file" accept=".glb,.smd,.obj" style="width:100%"></div>
+<div class="field">
+<label for="textureFiles">Optional PNG/JPG textures</label><input id="textureFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple style="width:100%"></div>
+<p class="hint" id="modelStatus" role="status">Loading supplied weapon models…</p>
+<button id="clearModel" style="width:100%">Restore supplied model for selected weapon</button>
+<p class="hint">GLB with embedded textures, SMD reference meshes or triangulated OBJ; static rest-pose mesh with procedural recoil/reload. GLB auto orientation uses a muzzle node when available. Match texture filenames to material names, or choose one texture for all faces. Manual imports last until the page is closed/reloaded. All supplied GLBs are included and load automatically. Enable weapon viewmodel to see them. Original model textures are used where available.</p></div>
+<div class="section">
+<h3>TF2 fonts</h3>
+<div class="field">
+<label for="fontImport">Import game fonts (TTF / OTF)</label><input type="file" id="fontImport" accept=".ttf,.otf,.woff,.woff2" multiple></div>
+<p class="hint" id="fontStatus">Uses installed TF2 fonts if available. Import TF2Build.ttf and TF2Secondary.ttf from TF2's resource folder for the original look.</p>
+<button id="fontReset" type="button">Reset fonts</button></div></div></div>
+<div class="settings-foot" id="modernSettingsFoot"></div>
+</aside>
+</main>
+<div class="foot">FRAG RANGE · Browser practice tool. No accounts required. Optional local weapon models. Mouse and keyboard recommended.<br>Force-A-Nature model: <a href="https://sketchfab.com/3d-models/force-a-nature-0ed117df3ad04d88b26391a341029549" style="color:inherit">force a nature</a> by photon (that one larry), <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a> (included asset; oriented and scaled for the trainer).</div>
+<script src="settings.js"></script>
+<script src="weapons.js"></script>
+<script src="maps.js"></script>
+<script src="game.js"></script>
+<script src="interface.js"></script></body></html>
