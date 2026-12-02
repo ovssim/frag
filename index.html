@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>FRAG RANGE | Browser Aim Trainer</title>
+<title>Fragging | Server #1</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
 <div class="brand">
 <div class="mark">⊕</div>
-<div><strong>FRAG RANGE</strong><small>COMBAT LAB · V5.9</small></div></div>
-<div class="top-label">OFFLINE TRAINING / TF2 WEAPONS</div></header>
+<div><strong>Fragging</strong><small>Server #1 · V5.9</small></div></div>
+<div class="top-label">Online Training / TF2 </div></header>
 <main>
 <section class="arena-panel">
 <div class="arena-heading">
@@ -32,14 +32,14 @@
 <div class="mini-hud"><span id="miniScore">HITS 0 · ACC —</span><span id="miniTime">60.0</span></div>
 <div id="overlay" class="overlay">
 <div class="overlay-inner">
-<div id="eyebrow" class="eyebrow">TRAINING RANGE // 01</div>
-<h1 id="overlayTitle">READY TO AIM?</h1>
+<div id="eyebrow" class="eyebrow">Fragging // 01</div>
+<h1 id="overlayTitle">Ready?</h1>
 <p id="overlayText">Track moving targets, dodge incoming fire and sharpen your movement. Choose your weapon and arena in Range settings. Every five eliminations drops a health pack.</p>
 <div id="results" class="results" hidden></div>
 <div id="lockNote" role="status"></div>
 <p id="compatModeNote"></p>
-<button id="start" class="primary">ENTER THE RANGE</button>
-<button id="resume" class="secondary" hidden>RESUME SESSION</button></div></div></div>
+<button id="start" class="primary">Enter</button>
+<button id="resume" class="secondary" hidden>Resume</button></div></div></div>
 <div class="bottom">
 <div class="keys"><span><kbd>Mouse</kbd> Aim</span><span><kbd>LMB</kbd> Shoot</span><span><kbd>W A S D</kbd> Move</span><span><kbd>Space</kbd> Jump / double jump</span><span><kbd>Ctrl / C</kbd> Crouch</span><span><kbd>R</kbd> Reload</span><span><kbd>Esc</kbd> Pause</span></div>
 <div class="actions">
@@ -48,8 +48,8 @@
 </section>
 <aside class="side">
 <div class="settings-head">
-<h2>Range settings</h2>
-<p>Configure your training session.</p></div>
+<h2>Frag settings</h2>
+<p>Configuration.</p></div>
 <div class="settings-tabs" role="tablist" aria-label="Settings categories">
 <button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="true" tabindex="0">Practice</button>
 <button type="button" role="tab" id="tab-combat" aria-controls="panel-combat" aria-selected="false" tabindex="-1">Enemies</button>
@@ -59,9 +59,9 @@
 <div class="settings-body">
 <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
 <div class="section">
-<h3>Training</h3>
+<h3>Set</h3>
 <div class="field">
-<label for="weapon">Training weapon</label>
+<label for="weapon">Weapons</label>
 <select id="weapon">
 <option value="stock">Stock Scattergun</option>
 <option value="fan">Force-A-Nature</option>
@@ -73,27 +73,27 @@
 <option value="ambassador">Ambassador</option>
 <option value="flare">Flare Gun</option></select>
 <p class="hint" id="weaponHint"></p>
-<label class="check"><input id="infiniteAmmo" type="checkbox" checked> Refill reserve ammo when empty (practice)</label>
-<p class="hint">Shotguns carry 32 reserve shells; revolvers carry 24 reserve rounds; Machina carries 25 rifle rounds; Flare Gun carries 16 reserve flares. Disable for finite ammo.</p></div>
+<label class="check"><input id="infiniteAmmo" type="checkbox" checked> Refill reserve ammo when empty</label>
+<p class="hint">Shotguns carries 32 shells; revolvers carries 24 rounds; Machina has 25 rounds; Flare Gun has 16 flares. Disable for finite ammo.</p></div>
 <div class="field">
 <label for="map">Arena geometry</label>
 <select id="map">
 <option value="yard">Industrial yard</option>
 <option value="boxes">Crate course</option>
 <option value="flat">Open range</option>
-<option value="fort">Two Forts — courtyard</option>
-<option value="sniper">Longshot — sniper lane</option>
-<option value="warehouse">Warehouse — close quarters</option>
-<option value="parkour">Two Forts — endless parkour</option></select>
+<option value="fort">Two Forts</option>
+<option value="sniper">Longshot</option>
+<option value="warehouse">Warehouse</option>
+<option value="parkour">Two Forts</option></select>
 <p class="hint" id="mapHint"></p></div>
 <div class="field">
 <label for="mode">Target movement</label>
 <select id="mode">
-<option value="strafe">Strafe — Scout-style</option>
-<option value="flick">Flick — stationary</option>
-<option value="jump">Jump &amp; strafe</option>
-<option value="chaos">Erratic movement</option>
-<option value="mixed">Mixed movement</option></select></div>
+<option value="strafe">Strafe</option>
+<option value="flick">stationary</option>
+<option value="jump">Realistic</option>
+<option value="chaos">Erratic</option>
+<option value="mixed">Mixed</option></select></div>
 <div class="field">
 <label for="duration">Session length</label>
 <select id="duration">
@@ -113,16 +113,16 @@
 <div class="field">
 <label for="shape">Target shape</label>
 <select id="shape">
-<option value="orb">Training orb</option>
-<option value="bot">Practice dummy</option></select></div></div>
+<option value="orb">Chud</option>
+<option value="bot">Chad</option></select></div></div>
 </div>
 <div id="panel-combat" role="tabpanel" aria-labelledby="tab-combat" hidden>
 <div class="section">
 <h3>Enemy combat</h3>
 <label class="check"><input id="hostile" type="checkbox" checked> Targets shoot back</label>
 <label class="check"><input id="enemyShotgun" type="checkbox"> Enemy shotgun volleys</label>
-<p class="hint">Shotgun mode fires ten spread pellets; each volley can deal at most one health.</p>
-<p class="hint">Dodge cyan tracers. Ten damaging volleys end the run; cover blocks enemy shots.</p>
+<p class="hint">Shotguns fire ten spread pellets, each volley can deal at most one health.</p>
+<p class="hint">Dodge single bulllets. Ten damaging bullets end the run.</p>
 <div class="field">
 <label for="enemyRate">Bot shot cooldown</label>
 <select id="enemyRate">
