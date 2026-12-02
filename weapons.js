@@ -19,7 +19,7 @@ const FRAG_WEAPONS = {
     "maxHealth": 9,
     "clip": 2,
     "reserve": 32,
-    "pellets": 12,
+    "pellets": 14,
     "damage": 5.4,
     "fireInterval": 0.3125,
     "reload": 1.252,
@@ -30,12 +30,12 @@ const FRAG_WEAPONS = {
   "panic": {
     "name": "PANIC ATTACK",
     "maxHealth": 10,
-    "clip": 6,
+    "clip": 8,
     "reserve": 32,
     "pellets": 15,
     "damage": 4.5,
     "fireInterval": 0.625,
-    "reload": 0.7,
+    "reload": 0.9,
     "headRatio": 0.3,
     "asset": "panic_attack.glb",
     "axis": "plusz"
@@ -113,8 +113,8 @@ const FRAG_WEAPONS = {
   },
   "flare": {
     "name": "FLARE GUN",
-    "maxHealth": 12,
-    "clip": 1,
+    "maxHealth": 8,
+    "clip": 2,
     "reserve": 16,
     "pellets": 1,
     "damage": 30,
@@ -124,12 +124,12 @@ const FRAG_WEAPONS = {
     "critDamage": 100,
     "critHeal": 1,
     "burnSeconds": 7,
-    "burnDamage": 5,
-    "projectileSpeed": 2250,
+    "burnDamage": 3,
+    "projectileSpeed": 2300,
     "asset": null,
     "axis": "auto"
   }
 };
 
 // Shared health pack settings
-const FRAG_PICKUPS = { killsPerPack: 5, heal: 3 };
+const FRAG_PICKUPS = { killsPerPack: 5, heal: 4 };
