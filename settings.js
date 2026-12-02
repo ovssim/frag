@@ -1,7 +1,7 @@
 // Default preferences and keyboard bindings. Existing saved settings take priority.
 const FRAG_SETTINGS = {
   defaults: {
-  targetHP:'125',
+  targetHP:'150',
   crossSize:'1',
   hitSound:'bell',
   hitVolume:'1',
@@ -34,7 +34,7 @@ const FRAG_SETTINGS = {
   trackpadGain:'2.5',
   renderQuality:'auto',
   mapTextures:'balanced',
-  mapTexturesEnabled:true,
+  mapTexturesEnabled:false,
   damageNumbers:true
 },
   bindDefaults: {
