@@ -3,7 +3,7 @@
 const FRAG_WEAPONS = {
   "stock": {
     "name": "SCATTERGUN",
-    "maxHealth": 8,
+    "maxHealth": 7,
     "clip": 6,
     "reserve": 32,
     "pellets": 10,
@@ -22,7 +22,7 @@ const FRAG_WEAPONS = {
     "pellets": 12,
     "damage": 5.4,
     "fireInterval": 0.3125,
-    "reload": 1.652,
+    "reload": 1.252,
     "headRatio": 0.3,
     "asset": "force_a_nature.glb",
     "axis": "yforward"
@@ -85,11 +85,11 @@ const FRAG_WEAPONS = {
   },
   "revolver": {
     "name": "REVOLVER",
-    "maxHealth": 10,
+    "maxHealth": 9,
     "clip": 6,
     "reserve": 24,
     "pellets": 1,
-    "damage": 40,
+    "damage": 45,
     "fireInterval": 0.5,
     "reload": 1.133,
     "headRatio": 0.3,
@@ -102,18 +102,18 @@ const FRAG_WEAPONS = {
     "clip": 6,
     "reserve": 24,
     "pellets": 1,
-    "damage": 34,
+    "damage": 40,
     "fireInterval": 0.6,
     "reload": 1.133,
     "headRatio": 0.39,
-    "headDamage": 102,
+    "headDamage": 120,
     "headFalloff": 48,
     "asset": "ambassador.glb",
     "axis": "yforward"
   },
   "flare": {
     "name": "FLARE GUN",
-    "maxHealth": 10,
+    "maxHealth": 12,
     "clip": 1,
     "reserve": 16,
     "pellets": 1,
@@ -124,8 +124,8 @@ const FRAG_WEAPONS = {
     "critDamage": 100,
     "critHeal": 1,
     "burnSeconds": 7,
-    "burnDamage": 4,
-    "projectileSpeed": 2000,
+    "burnDamage": 5,
+    "projectileSpeed": 2250,
     "asset": null,
     "axis": "auto"
   }
