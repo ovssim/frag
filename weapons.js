@@ -98,7 +98,7 @@ const FRAG_WEAPONS = {
   },
   "ambassador": {
     "name": "AMBASSADOR",
-    "maxHealth": 10,
+    "maxHealth": 8,
     "clip": 6,
     "reserve": 24,
     "pellets": 1,
@@ -113,13 +113,13 @@ const FRAG_WEAPONS = {
   },
   "shortstop": {
     "name": "SHORTSTOP",
-    "maxHealth": 10,
+    "maxHealth": 5,
     "clip": 4,
     "reserve": 32,
     "pellets": 4,
     "damage": 12,
     "fireInterval": 0.36,
-    "reload": 0.72,
+    "reload": 0.82,
     "headRatio": 0.3,
     "asset": "shortstop.glb",
     "axis": "yforward"
@@ -175,4 +175,4 @@ const FRAG_WEAPONS = {
 };
 
 // Shared health pack settings
-const FRAG_PICKUPS = { killsPerPack: 5, heal: 4 };
+const FRAG_PICKUPS = { killsPerPack: 5, heal: 2 };
