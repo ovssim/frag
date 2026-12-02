@@ -1,0 +1,135 @@
+// Weapon tuning. Damage is per pellet for shotguns; HP is the player maximum.
+// Times are in seconds. Model paths are relative to assets/. Keep weapon IDs unchanged.
+const FRAG_WEAPONS = {
+  "stock": {
+    "name": "SCATTERGUN",
+    "maxHealth": 8,
+    "clip": 6,
+    "reserve": 32,
+    "pellets": 10,
+    "damage": 6,
+    "fireInterval": 0.625,
+    "reload": 0.7,
+    "headRatio": 0.3,
+    "asset": "scattergun.glb",
+    "axis": "stockglb"
+  },
+  "fan": {
+    "name": "FORCE-A-NATURE",
+    "maxHealth": 9,
+    "clip": 2,
+    "reserve": 32,
+    "pellets": 12,
+    "damage": 5.4,
+    "fireInterval": 0.3125,
+    "reload": 1.652,
+    "headRatio": 0.3,
+    "asset": "force_a_nature.glb",
+    "axis": "yforward"
+  },
+  "panic": {
+    "name": "PANIC ATTACK",
+    "maxHealth": 10,
+    "clip": 6,
+    "reserve": 32,
+    "pellets": 15,
+    "damage": 4.5,
+    "fireInterval": 0.625,
+    "reload": 0.7,
+    "headRatio": 0.3,
+    "asset": "panic_attack.glb",
+    "axis": "plusz"
+  },
+  "machina": {
+    "name": "MACHINA",
+    "maxHealth": 10,
+    "clip": 25,
+    "reserve": 32,
+    "pellets": 1,
+    "damage": 50,
+    "fireInterval": 1.5,
+    "reload": 0,
+    "headRatio": 0.3,
+    "chargeDamage": 100,
+    "fullChargeMultiplier": 1.15,
+    "headMultiplier": 3,
+    "asset": "machina.glb",
+    "axis": "yforward"
+  },
+  "kunai": {
+    "name": "CONNIVER’S KUNAI",
+    "maxHealth": 5,
+    "clip": 0,
+    "reserve": 32,
+    "pellets": 0,
+    "damage": 40,
+    "fireInterval": 0.8,
+    "reload": 0,
+    "headRatio": 0.3,
+    "backstabHeal": 3,
+    "asset": "kunai.glb",
+    "axis": "yback"
+  },
+  "baby": {
+    "name": "BABY FACE’S BLASTER",
+    "maxHealth": 10,
+    "clip": 4,
+    "reserve": 32,
+    "pellets": 10,
+    "damage": 6,
+    "fireInterval": 0.625,
+    "reload": 0.7,
+    "headRatio": 0.3,
+    "asset": "baby_faces_blaster.glb",
+    "axis": "obj"
+  },
+  "revolver": {
+    "name": "REVOLVER",
+    "maxHealth": 10,
+    "clip": 6,
+    "reserve": 24,
+    "pellets": 1,
+    "damage": 40,
+    "fireInterval": 0.5,
+    "reload": 1.133,
+    "headRatio": 0.3,
+    "asset": "revolver.glb",
+    "axis": "yforward"
+  },
+  "ambassador": {
+    "name": "AMBASSADOR",
+    "maxHealth": 10,
+    "clip": 6,
+    "reserve": 24,
+    "pellets": 1,
+    "damage": 34,
+    "fireInterval": 0.6,
+    "reload": 1.133,
+    "headRatio": 0.39,
+    "headDamage": 102,
+    "headFalloff": 48,
+    "asset": "ambassador.glb",
+    "axis": "yforward"
+  },
+  "flare": {
+    "name": "FLARE GUN",
+    "maxHealth": 10,
+    "clip": 1,
+    "reserve": 16,
+    "pellets": 1,
+    "damage": 30,
+    "fireInterval": 2,
+    "reload": 2,
+    "headRatio": 0.3,
+    "critDamage": 100,
+    "critHeal": 1,
+    "burnSeconds": 7,
+    "burnDamage": 4,
+    "projectileSpeed": 2000,
+    "asset": null,
+    "axis": "auto"
+  }
+};
+
+// Shared health pack settings
+const FRAG_PICKUPS = { killsPerPack: 5, heal: 3 };
