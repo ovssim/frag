@@ -16,15 +16,24 @@ const FRAG_PARKOUR = { ahead: 100, gapMin: 2.0, gapMax: 3.4, checkpointEvery: 5 
 // Freightworks: original two-storey TF2-inspired industrial arena. 130 x 176 world units.
 // Solid structures have explicit bottom/top heights; decorative pieces never block movement.
 function fragFreightMap(bounds,makeBlock){
- Object.assign(bounds,{x:65,z0:-88,z1:88,y:8.5});
+ Object.assign(bounds,{x:65,z0:-88,z1:88,y:Infinity});
  const b=[],add=(x,z,w,d,top,kind,color,base=0,material=null,decor=false)=>{const o=makeBlock(x,z,w,d,top,kind,color,base);o.material=material;o.decor=decor;b.push(o);return o;};
  const deck=3.6,wallTop=7.65;
  for(const side of [-1,1]){
   const z=v=>v*side, team=side<0?'redwood':'blumetal',teamColor=side<0?'#a35743':'#527b94';
-  // A continuous mezzanine and inaccessible weather roof; walk underneath on ground level.
+  // A continuous mezzanine and physically climbable roof; walk underneath on ground level.
   add(0,z(55),76,30,deck,'deck','#957b58',3.18,{side:'metal',top:'wood'});
   add(0,z(55),78,31,8.08,'roof','#59564e',wallTop,'roof');
-  add(0,z(55),78,31,10.95,'gable','#645a4c',8.08,'roof',true).shape='gable';
+  // Stepped industrial roof: each visible tread has matching collision; no invisible roof cap.
+  for(let i=0;i<15;i++){
+   const depth=31/15,level=Math.min(i,14-i)+1;
+   add(0,z(39.5+depth*(i+.5)),78,depth,8.08+level*.36,'roof','#645a4c',8.08,'roof');
+  }
+  // External maintenance stair, outside the depot, leading to the eave.
+  const stairX=side*41.15;
+  for(let i=0;i<23;i++)add(stairX,z(8+(i+.5)*1.4),4.1,1.4,(i+1)*.37,'stair','#82735c',0,'wood');
+  // Solid landing bridges the narrow seam between roof and access stairs.
+  add(stairX,z(40.8),4.1,1.2,8.51,'deck','#82735c',8.05,'wood');
   // Full rear wall and split side walls, with ground-level side doors.
   add(0,z(70.3),76,.6,wallTop,'fort',teamColor,0,team);
   for(const x of [-37.7,37.7]){
@@ -82,5 +91,44 @@ function fragFreightMap(bounds,makeBlock){
  }
  // Small original pipe/vent props and bollards in the outer lanes.
  for(const x of [-54,54])for(const z of [-24,24]){add(x,z,2.8,2.8,1.4,'utility','#596568',0,'metal');add(x,z,3.05,3.05,1.56,'trim','#8b8b78',1.4,'metal',true);}
+ // Expanded Freightworks: varied cover, open service structures, and interior routes.
+ for(const side of [-1,1]){
+  const z=v=>v*side,team=side<0?'redwood':'blumetal',tc=side<0?'#98533f':'#56798b';
+  // Interior partitions with open ends and central circulation; no sealed rooms.
+  for(const x of [-24,24]){
+   add(x,z(59),.55,5,2.65,'wall','#81766a',0,'brick');
+   add(x,z(59),.55,5,6.25,'wall',tc,deck,team);
+   add(x,z(46),3.2,2.5,1.05,'crate','#9a7954',0,'wood');
+   add(x,z(46),3.2,2.5,4.75,'crate','#9a7954',deck,'wood');
+  }
+  add(0,z(64),9,1.0,2.2,'wall','#837569',0,'brick');
+  add(0,z(63),6,1.3,4.85,'crate','#9a7954',deck,'wood');
+  // Staggered courtyard barricades, low crates and jumpable concrete plinths.
+  for(const [x,zz,w,d,h] of [[0,26,4,3,1.1],[-6,33,3,3,1.6],[7,6,3,2,1.2],[-27,11,5,1,2.2],[27,18,1,6,2.45],[-25,35,3,2,1.2],[32,34,3,3,1.4]]){
+   // Keep the original stair approaches open on both sides.
+   if(Math.abs(x)===25&&zz===35)continue;
+   add(x*side,z(zz),w,d,h,h>2?'wall':'crate',h>2?'#84796b':'#987a53',0,h>2?'brick':'wood');
+  }
+  // Open-sided loading shelters, complete with solid canopy and corner supports.
+  const sx=-side*54,sz=z(12);
+  add(sx,sz,9,9,3.85,'deck','#6c6760',3.47,{side:'metal',top:'roof'});
+  for(const dx of [-4,4])for(const dz of [-4,4])add(sx+dx,sz+dz,.55,.55,3.47,'beam','#62594a',0,'wood');
+  add(sx,sz+side*3.7,4.4,1.1,1.3,'crate','#9a7d58',0,'wood');
+  // Railway freight wagon and underframe: body is solid and can be jumped onto.
+  const cx=side*49,cz=z(1);
+  add(cx,cz,4.1,8.4,2.45,'container',tc,.55,team);
+  add(cx,cz,4.3,8.8,.55,'base','#555b58',.16,'metal');
+  for(const dz of [-2.8,2.8])for(const dx of [-1.55,1.55])add(cx+dx,cz+dz,.9,.9,.45,'wheel','#43494a',.02,'metal',true).shape='cylinder';
+  // Additional exterior storage and climbable stacks behind the depots.
+  for(const x of [-19,19]){
+   add(x,z(78),5,4,1.15,'crate','#947854',0,'wood');
+   add(x,z(78),2.6,2.7,2.3,'crate','#a18258',1.15,'wood');
+   add(x+6,z(83),3,2.5,1.1,'utility','#777b72',0,'metal');
+  }
+  // Upper bridge cover at alternating sides, leaving a continuous walking lane.
+  add(side*15+side*2.25,z(17),1.4,3.0,4.8,'crate','#9a7c58',deck,'wood');
+  // Standalone concrete barriers in the side lanes (not invisible blockers).
+  for(const zz of [4,30])add(side*59,z(zz),1.1,4.0,1.25,'wall','#8b8070',0,'concrete');
+ }
  return b;
 }
