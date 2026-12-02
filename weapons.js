@@ -126,7 +126,7 @@ const FRAG_WEAPONS = {
     "burnSeconds": 7,
     "burnDamage": 3,
     "projectileSpeed": 2300,
-    "asset": null,
+    "asset": "detonator_flare_gun_from_team_fortress_2.glb",
     "axis": "auto"
   }
 };
