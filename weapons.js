@@ -24,6 +24,8 @@ const FRAG_WEAPONS = {
     "fireInterval": 0.3125,
     "reload": 1.252,
     "headRatio": 0.3,
+    "miniCritsPerHit": 1,
+    "miniCritMultiplier": 1.25,
     "asset": "force_a_nature.glb",
     "axis": "yforward"
   },
@@ -160,7 +162,7 @@ const FRAG_WEAPONS = {
     "maxHealth": 8,
     "clip": 1,
     "reserve": 16,
-    "pellets": 3,
+    "pellets": 2,
     "damage": 25,
     "fireInterval": 1,
     "reload": 2,
