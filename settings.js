@@ -36,7 +36,7 @@ const FRAG_SETTINGS = {
   performanceMode:'auto',
   frameLimit:'60',
   mapTextures:'balanced',
-  mapTexturesEnabled:true,
+  mapTexturesEnabled:false,
   damageNumbers:true
 },
   bindDefaults: {
