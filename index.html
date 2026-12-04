@@ -9,7 +9,7 @@
 <header>
 <div class="brand">
 <div class="mark">⊕</div>
-<div><strong>Fragging Match</strong><small>Server #1 · V7.3</small></div></div>
+<div><strong>Fragging Match</strong><small>Server #1 · V7.4</small></div></div>
 <div class="top-label">Online Training / TF2 </div></header>
 <main>
 <section class="arena-panel">
@@ -92,6 +92,7 @@
 <option value="fort">Two Forts</option>
 <option value="sniper">Longshot</option>
 <option value="warehouse">Warehouse</option>
+<option value="upward">Upward — original BSP (experimental)</option>
 <option value="freight">Freightworks — expanded industrial complex</option>
 <option value="parkour">Two Forts — Obstacle Parkour</option></select>
 <p class="hint" id="mapHint"></p></div>
@@ -281,6 +282,7 @@
 <div style="display:flex;gap:10px;align-items:center;margin:8px 0"><canvas id="mapTexturePreview" width="64" height="64" style="border-radius:6px;width:64px;height:64px;flex-shrink:0"></canvas><p class="hint" id="mapTextureStatus" role="status">Built-in materials active.</p></div>
 <button id="resetMapTexture" type="button" style="width:100%">Restore selected material</button>
 <p class="hint">Import a base-color VTF (DXT1/3/5 or common RGB/RGBA) or PNG/JPG/WebP. Imports remain local and persist when browser storage allows. VMT shaders, BSP maps and VPK archives are not imported.</p></div>
+<div class="section"><h3>Upward original materials</h3><button type="button" id="loadUpwardMaterials" style="width:100%">Load Upward material list</button><div class="field"><label for="upwardMaterial">Original BSP material</label><select id="upwardMaterial"><option value="">Select Upward first</option></select></div><div class="field"><label for="upwardMaterialFile">Import matching base-color texture</label><input id="upwardMaterialFile" type="file" accept=".vtf,.png,.jpg,.jpeg,.webp"></div><button id="resetUpwardMaterial" type="button" style="width:100%">Restore fallback</button><p class="hint" id="upwardMaterialStatus">Choose Upward to populate the exact material names. Original texture overrides last for this browser session.</p></div>
 <div class="section">
 <h3>TF2 fonts</h3>
 <div class="field">
@@ -298,11 +300,11 @@
   const status=document.getElementById('weaponConfigStatus');
   document.getElementById('reloadWeaponConfig').onclick=()=>{const url=new URL(location.href);url.searchParams.set('reload',Date.now().toString());location.href=url.href;};
   const nonce=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  function load(name,fresh=false){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'?v=7.3'+(fresh?'&fresh='+nonce:'');s.async=false;s.onload=resolve;s.onerror=()=>reject(Error('Could not load '+name));document.head.appendChild(s);});}
+  function load(name,fresh=false){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'?v=7.4'+(fresh?'&fresh='+nonce:'');s.async=false;s.onload=resolve;s.onerror=()=>reject(Error('Could not load '+name));document.head.appendChild(s);});}
   (async()=>{await load('settings.js');await load('weapons.js',true);
     if(typeof FRAG_WEAPONS==='undefined'||!FRAG_WEAPONS||typeof FRAG_PICKUPS==='undefined')throw Error('weapons.js must define FRAG_WEAPONS and FRAG_PICKUPS. Check its syntax and filename.');
     if(!Object.values(FRAG_WEAPONS).some(w=>w&&typeof w==='object'))throw Error('No weapon definitions found.');
-    await load('maps.js');await load('map-textures.js');await load('game.js');if(!status.textContent.startsWith('Loaded weapons.js'))throw Error('Game startup failed; make sure all V7.3 files are installed together.');await load('interface.js');
+    await load('maps.js');await load('map-textures.js');await load('upward.js');await load('game.js');if(!status.textContent.startsWith('Loaded weapons.js'))throw Error('Game startup failed; make sure all V7.4 files are installed together.');await load('interface.js');
   })().catch(e=>{status.textContent='Configuration error: '+e.message;document.getElementById('lockNote').textContent=e.message;document.getElementById('start').disabled=true;console.error(e);});
 })();
 </script></body></html>
