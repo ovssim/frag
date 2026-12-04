@@ -2,9 +2,7 @@
 const FRAG_SETTINGS = {
   defaults: {
   gameMode:'practice',
-  enemyClass:'classic',
   advancedAI:true,
-  classHealth:true,
   killstreakSheen:'gold',
   targetHP:'125',
   crossSize:'1',

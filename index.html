@@ -9,7 +9,7 @@
 <header>
 <div class="brand">
 <div class="mark">⊕</div>
-<div><strong>Fragging Match</strong><small>Server #1 · V7.1</small></div></div>
+<div><strong>Fragging Match</strong><small>Server #1 · V7.2</small></div></div>
 <div class="top-label">Online Training / TF2 </div></header>
 <main>
 <section class="arena-panel">
@@ -115,7 +115,7 @@
 <label class="range-label" for="size">Target size <output id="sizeOut"></output></label><input id="size" type="range" min="0.35" max="2" step="0.05" value="1"></div>
 <div class="field">
 <label for="targetHP">Target health (HP)</label><input id="targetHP" type="number" min="1" max="10000" step="1" value="150">
-<p class="hint">125 default · 125 Scout · 200 Soldier · 300 Heavy. Applies to all weapons.</p></div>
+<p class="hint">Base target health for Chud, Chad and Cow. Infection increases health in later waves.</p></div>
 <div class="field">
 <label for="shape">Target shape</label>
 <select id="shape">
@@ -126,10 +126,8 @@
 <div id="panel-combat" role="tabpanel" aria-labelledby="tab-combat" hidden>
 <div class="section">
 <h3>Enemy combat</h3>
-<div class="field"><label for="enemyClass">Enemy class</label><select id="enemyClass"><option value="classic">Classic targets</option><option value="mixed">Mixed mercenaries</option><option value="scout">Scout</option><option value="soldier">Soldier</option><option value="pyro">Pyro</option><option value="demoman">Demoman</option><option value="heavy">Heavy</option><option value="engineer">Engineer</option><option value="medic">Medic</option><option value="sniper">Sniper</option><option value="spy">Spy</option></select></div>
-<label class="check"><input id="advancedAI" type="checkbox" checked> Advanced movement for classic targets</label>
-<label class="check"><input id="classHealth" type="checkbox" checked> Use class-specific target health</label>
-<p class="hint">Mercenaries use distinct weapons and movement. Infection always uses pursuing melee enemies.</p>
+<label class="check"><input id="advancedAI" type="checkbox" checked> Advanced target AI</label>
+<p class="hint">Advanced AI uses obstacle avoidance, strafing and retreat. Infection uses your selected target shape and melee pursuit.</p>
 <label class="check"><input id="hostile" type="checkbox" checked> Targets shoot back</label>
 <label class="check"><input id="enemyShotgun" type="checkbox"> Enemy shotgun volleys</label>
 <p class="hint">Shotguns fire ten spread pellets, each volley can deal at most one health.</p>
@@ -294,6 +292,5 @@
 <script src="weapons.js"></script>
 <script src="maps.js"></script>
 <script src="map-textures.js"></script>
-<script src="enemies.js"></script>
 <script src="game.js"></script>
 <script src="interface.js"></script></body></html>

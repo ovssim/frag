@@ -113,4 +113,4 @@ Example (add to an existing weapon; don't paste duplicate keys):
 
 `projectileGravity` is a multiplier of normal gravity, so `0` gives straight rockets. Positive `splashRadius` works on projectile weapons only. The Black Box uses 90 direct damage, 3 rockets, 20 reserve, 1100 HU/s speed, 146 HU blast radius and +1 player HP per enemy damaged. Player self-blast damage and rocket jumping are scaled to this trainer's small health system; not exact Source engine physics.
 
-`enemies.js` defines the nine enemy classes: target HP, speed, preferred distance, attack type, weapon label, magazine capacity, interval and reload duration. `attack` supports shotgun, rocket, grenade, flame, minigun, syringe, sniper and melee. These are simplified browser combat behaviors. Infection uses melee for every class regardless of the normal attack type.
+V7.2 removes enemy classes and their configuration file. Target HP, shape, speed and AI are controlled by the normal settings. Infection uses classic targets with melee pursuit.
