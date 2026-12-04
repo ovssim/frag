@@ -2,6 +2,28 @@
 // Damage is per pellet, times in seconds, movement/range in Hammer units.
 // Optional effects default to off when absent. See WEAPON_STATS.md for supported keys.
 const FRAG_WEAPONS = {
+  "blackbox": {
+    "name": "BLACK BOX",
+    "type": "projectile",
+    "maxHealth": 9,
+    "clip": 3,
+    "reserve": 20,
+    "pellets": 1,
+    "damage": 90,
+    "fireInterval": 0.8,
+    "reload": 0.92,
+    "shellReload": 0.8,
+    "reloadMode": "shell",
+    "reloadAnimation": "shell",
+    "projectileSpeed": 1100,
+    "projectileGravity": 0,
+    "splashRadius": 146,
+    "rocketJumpForce": 570,
+    "selfDamage": 1,
+    "hitHeal": 1,
+    "asset": "black_box.glb",
+    "axis": "auto"
+  },
   "stock": {
     "name": "AUSTRALIUM SCATTERGUN",
     "maxHealth": 7,

@@ -72,3 +72,45 @@ Add a comma after the preceding weapon object, then insert an object like this i
 ```
 
 You can reuse an existing model. A new model should be uploaded to assets/ and referenced by filename. Do not add a second key with the same weapon ID.
+
+## V7.1 additional optional attributes
+
+These work alongside the V7.0 keys. Add them inside a weapon definition; remove them to restore the default. The existing weapon definitions have not been rebalanced. Durations are seconds; distances and speeds are Hammer units (HU).
+
+| Key | Behavior / default |
+|---|---|
+| `moveSpeedMultiplier` | Multiplier on normal or boost movement speed (1). |
+| `extraJumps` | Additional jumps per airborne interval (0), in addition to Scout's two or standard class's one. |
+| `damageResistance` | Fraction of incoming damage blocked, 0–1 (0); player HP can be fractional. |
+| `critChance`, `critMultiplier` | Random full-crit chance per attack (0–1, default 0) and full-crit multiplier (3). Existing special headshots and burning-target critical damage take precedence. |
+| `critOnBackHit` | Full crit when striking a target from its rear (false). |
+| `miniCritAirborneTargets` | Mini-crit against airborne targets (false). |
+| `miniCritOnKill` | Stored mini-crit charges gained per kill (0). |
+| `ammoOnKill` | Loaded rounds restored on kill (0), capped at clip size. |
+| `reloadOnKill` | Instantly fills missing loaded rounds from reserve on kill (false). |
+| `autoReloadDelay` | Seconds without firing before auto reload (.4). |
+| `splashRadius` | Projectile blast radius in HU (0); positive enables explosive rocket impacts. |
+| `splashMinMultiplier` | Damage fraction at blast edge (.5). |
+| `rocketJumpForce` | Self-launch velocity scale in HU/s (0). Only applies within a rocket's splash radius. |
+| `selfDamage` | Maximum player HP cost of a nearby self-blast (0), falls with distance. |
+| `projectileLife` | Projectile lifetime (4). |
+| `sheen` | Optional weapon-specific sheen color override: `gold`, `green`, `blue`, `purple`, `orange`, `red`, `team`, `emerald`, `pink`, or `off`. Global Off always wins. |
+| `sheenIntensity` | Sweep strength, 0–2 (1). |
+| `sheenMinKills` | Kills needed before sheen begins (0). |
+
+Example (add to an existing weapon; don't paste duplicate keys):
+
+```js
+"moveSpeedMultiplier": 1.15,
+"extraJumps": 1,
+"damageResistance": 0.2,
+"critChance": 0.05,
+"ammoOnKill": 2,
+"miniCritOnKill": 1,
+"sheen": "purple",
+"sheenMinKills": 5
+```
+
+`projectileGravity` is a multiplier of normal gravity, so `0` gives straight rockets. Positive `splashRadius` works on projectile weapons only. The Black Box uses 90 direct damage, 3 rockets, 20 reserve, 1100 HU/s speed, 146 HU blast radius and +1 player HP per enemy damaged. Player self-blast damage and rocket jumping are scaled to this trainer's small health system; not exact Source engine physics.
+
+`enemies.js` defines the nine enemy classes: target HP, speed, preferred distance, attack type, weapon label, magazine capacity, interval and reload duration. `attack` supports shotgun, rocket, grenade, flame, minigun, syringe, sniper and melee. These are simplified browser combat behaviors. Infection uses melee for every class regardless of the normal attack type.

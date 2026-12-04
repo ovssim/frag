@@ -9,7 +9,7 @@
 <header>
 <div class="brand">
 <div class="mark">⊕</div>
-<div><strong>Fragging Match</strong><small>Server #1 · V7.0</small></div></div>
+<div><strong>Fragging Match</strong><small>Server #1 · V7.1</small></div></div>
 <div class="top-label">Online Training / TF2 </div></header>
 <main>
 <section class="arena-panel">
@@ -60,6 +60,7 @@
 <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
 <div class="section">
 <h3>Set</h3>
+<div class="field"><label for="gameMode">Game mode</label><select id="gameMode"><option value="practice">Practice</option><option value="infection">Infection survival</option></select><p class="hint">Infection has escalating melee waves and no time limit.</p></div>
 <div class="field">
 <label for="weapon">Weapons</label>
 <select id="weapon">
@@ -125,6 +126,10 @@
 <div id="panel-combat" role="tabpanel" aria-labelledby="tab-combat" hidden>
 <div class="section">
 <h3>Enemy combat</h3>
+<div class="field"><label for="enemyClass">Enemy class</label><select id="enemyClass"><option value="classic">Classic targets</option><option value="mixed">Mixed mercenaries</option><option value="scout">Scout</option><option value="soldier">Soldier</option><option value="pyro">Pyro</option><option value="demoman">Demoman</option><option value="heavy">Heavy</option><option value="engineer">Engineer</option><option value="medic">Medic</option><option value="sniper">Sniper</option><option value="spy">Spy</option></select></div>
+<label class="check"><input id="advancedAI" type="checkbox" checked> Advanced movement for classic targets</label>
+<label class="check"><input id="classHealth" type="checkbox" checked> Use class-specific target health</label>
+<p class="hint">Mercenaries use distinct weapons and movement. Infection always uses pursuing melee enemies.</p>
 <label class="check"><input id="hostile" type="checkbox" checked> Targets shoot back</label>
 <label class="check"><input id="enemyShotgun" type="checkbox"> Enemy shotgun volleys</label>
 <p class="hint">Shotguns fire ten spread pellets, each volley can deal at most one health.</p>
@@ -233,6 +238,7 @@
 <div id="panel-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
 <div class="section">
 <h3>Weapon models</h3>
+<div class="field"><label for="killstreakSheen">Killstreak sheen</label><select id="killstreakSheen"><option value="off">Off</option><option value="gold">Deadly Daffodil — gold</option><option value="green">Mean Green</option><option value="blue">Blue</option><option value="purple">Villainous Violet</option><option value="orange">Manndarin — orange</option><option value="emerald">Agonizing Emerald</option><option value="pink">Hot Rod — pink</option><option value="red">Red</option><option value="team">Team Shine</option></select><p class="hint">A colored sweep speeds up as your kills increase.</p></div>
 <label class="check"><input id="viewmodel" type="checkbox"> Weapon viewmodel (no arms)</label>
 <div class="field">
 <label for="modelSlot">Model to replace</label>
@@ -288,5 +294,6 @@
 <script src="weapons.js"></script>
 <script src="maps.js"></script>
 <script src="map-textures.js"></script>
+<script src="enemies.js"></script>
 <script src="game.js"></script>
 <script src="interface.js"></script></body></html>

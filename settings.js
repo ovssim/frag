@@ -1,6 +1,11 @@
 // Default preferences and keyboard bindings. Existing saved settings take priority.
 const FRAG_SETTINGS = {
   defaults: {
+  gameMode:'practice',
+  enemyClass:'classic',
+  advancedAI:true,
+  classHealth:true,
+  killstreakSheen:'gold',
   targetHP:'125',
   crossSize:'1',
   hitSound:'bell',
@@ -36,7 +41,7 @@ const FRAG_SETTINGS = {
   performanceMode:'auto',
   frameLimit:'60',
   mapTextures:'balanced',
-  mapTexturesEnabled:false,
+  mapTexturesEnabled:true,
   damageNumbers:true
 },
   bindDefaults: {
