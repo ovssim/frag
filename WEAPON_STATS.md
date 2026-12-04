@@ -114,3 +114,7 @@ Example (add to an existing weapon; don't paste duplicate keys):
 `projectileGravity` is a multiplier of normal gravity, so `0` gives straight rockets. Positive `splashRadius` works on projectile weapons only. The Black Box uses 90 direct damage, 3 rockets, 20 reserve, 1100 HU/s speed, 146 HU blast radius and +1 player HP per enemy damaged. Player self-blast damage and rocket jumping are scaled to this trainer's small health system; not exact Source engine physics.
 
 V7.2 removes enemy classes and their configuration file. Target HP, shape, speed and AI are controlled by the normal settings. Infection uses classic targets with melee pursuit.
+
+## V7.3 config diagnostics
+
+Edit the deployed file named exactly weapons.js. Reload the page or use the new button in Practice. Active weapon values displays the normalized settings that the engine is using. Numeric strings for supported numeric keys are accepted, though plain numbers are recommended. A fresh file is requested at each load; old GitHub Pages deployments still need to finish before the new file can be served. Rifle reserve values are not used by the existing rifle total-rounds system; unknown attributes do not implement new mechanics.

@@ -9,7 +9,7 @@
 <header>
 <div class="brand">
 <div class="mark">⊕</div>
-<div><strong>Fragging Match</strong><small>Server #1 · V7.2</small></div></div>
+<div><strong>Fragging Match</strong><small>Server #1 · V7.3</small></div></div>
 <div class="top-label">Online Training / TF2 </div></header>
 <main>
 <section class="arena-panel">
@@ -77,9 +77,12 @@
 <option value="shortstop">Shortstop</option>
 <option value="sniper">Sniper Rifle</option></select>
 <p class="hint" id="weaponHint"></p>
+<p class="hint" id="weaponConfigStatus" role="status">Loading weapon configuration…</p>
+<button id="reloadWeaponConfig" type="button" style="width:100%;margin-bottom:8px">Reload latest weapon configuration</button>
+<details style="margin-bottom:10px"><summary id="weaponConfigSummary">Active weapon values</summary><p class="hint" id="weaponConfigNote"></p><pre id="weaponConfigDetails" style="font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto"></pre></details>
 <label class="check"><input id="infiniteAmmo" type="checkbox" checked> Refill reserve ammo when empty</label>
-<label class="check"><input id="autoReload" type="checkbox" checked> Auto-reload after 0.4 seconds idle</label>
-<p class="hint">Shotguns carries 32 shells; revolvers carries 24 rounds; Sniper Rifle and Machina have 25 rounds; Flare Gun has 16 flares. Disable for finite ammo.</p></div>
+<label class="check"><input id="autoReload" type="checkbox" checked> <span id="autoReloadLabel">Auto-reload after 0.4 seconds idle</span></label>
+<p class="hint" id="ammoConfigHint"></p></div>
 <div class="field">
 <label for="map">Arena geometry</label>
 <select id="map">
@@ -288,9 +291,18 @@
 </aside>
 </main>
 <div class="foot">FRAG RANGE · Browser practice tool. No accounts required. Optional local weapon models. Mouse and keyboard recommended.<br>Force-A-Nature model: <a href="https://sketchfab.com/3d-models/force-a-nature-0ed117df3ad04d88b26391a341029549" style="color:inherit">force a nature</a> by photon (that one larry), <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a> (included asset; oriented and scaled for the trainer).</div>
-<script src="settings.js"></script>
-<script src="weapons.js"></script>
-<script src="maps.js"></script>
-<script src="map-textures.js"></script>
-<script src="game.js"></script>
-<script src="interface.js"></script></body></html>
+<script>
+// Request a fresh copy of weapons.js on every page load. Version the engine files
+// together to avoid mixing old HTML/game code with the current config.
+(() => {
+  const status=document.getElementById('weaponConfigStatus');
+  document.getElementById('reloadWeaponConfig').onclick=()=>{const url=new URL(location.href);url.searchParams.set('reload',Date.now().toString());location.href=url.href;};
+  const nonce=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  function load(name,fresh=false){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'?v=7.3'+(fresh?'&fresh='+nonce:'');s.async=false;s.onload=resolve;s.onerror=()=>reject(Error('Could not load '+name));document.head.appendChild(s);});}
+  (async()=>{await load('settings.js');await load('weapons.js',true);
+    if(typeof FRAG_WEAPONS==='undefined'||!FRAG_WEAPONS||typeof FRAG_PICKUPS==='undefined')throw Error('weapons.js must define FRAG_WEAPONS and FRAG_PICKUPS. Check its syntax and filename.');
+    if(!Object.values(FRAG_WEAPONS).some(w=>w&&typeof w==='object'))throw Error('No weapon definitions found.');
+    await load('maps.js');await load('map-textures.js');await load('game.js');if(!status.textContent.startsWith('Loaded weapons.js'))throw Error('Game startup failed; make sure all V7.3 files are installed together.');await load('interface.js');
+  })().catch(e=>{status.textContent='Configuration error: '+e.message;document.getElementById('lockNote').textContent=e.message;document.getElementById('start').disabled=true;console.error(e);});
+})();
+</script></body></html>
