@@ -1,5 +1,6 @@
-// Weapon tuning. Damage is per pellet for shotguns; HP is the player maximum.
-// Times are in seconds. Model paths are relative to assets/. Keep weapon IDs unchanged.
+// Edit/add/delete weapon entries below. All weapon IDs are discovered automatically.
+// Damage is per pellet, times in seconds, movement/range in Hammer units.
+// Optional effects default to off when absent. See WEAPON_STATS.md for supported keys.
 const FRAG_WEAPONS = {
   "stock": {
     "name": "AUSTRALIUM SCATTERGUN",
@@ -12,7 +13,10 @@ const FRAG_WEAPONS = {
     "reload": 0.675,
     "headRatio": 0.3,
     "asset": "scattergun_australium.glb",
-    "axis": "negativey_zup"
+    "axis": "negativey_zup",
+    "type": "hitscan",
+    "reloadMode": "shell",
+    "reloadAnimation": "shell"
   },
   "fan": {
     "name": "FORCE-A-NATURE",
@@ -27,7 +31,18 @@ const FRAG_WEAPONS = {
     "miniCritsPerHit": 1,
     "miniCritMultiplier": 1.25,
     "asset": "force_a_nature.glb",
-    "axis": "yforward"
+    "axis": "yforward",
+    "type": "hitscan",
+    "reloadMode": "replace",
+    "reloadAnimation": "break",
+    "selfKnockback": 300,
+    "selfLift": 50,
+    "knockbackMultiplier": 3,
+    "knockbackRange": 400,
+    "knockbackMinDamage": 30,
+    "knockbackCap": 1000,
+    "knockbackLift": 268.3281573,
+    "knockbackStun": 0.3
   },
   "panic": {
     "name": "PANIC ATTACK",
@@ -40,7 +55,16 @@ const FRAG_WEAPONS = {
     "reload": 0.9,
     "headRatio": 0.3,
     "asset": "panic_attack.glb",
-    "axis": "plusz"
+    "axis": "plusz",
+    "type": "hitscan",
+    "reloadMode": "shell",
+    "reloadAnimation": "shell",
+    "fixedSpread": true,
+    "spread": 0.026,
+    "spreadGrowth": 0.25,
+    "spreadMax": 4,
+    "rampUp": 1.75,
+    "rampCap": 1.5
   },
   "machina": {
     "name": "MACHINA",
@@ -56,7 +80,13 @@ const FRAG_WEAPONS = {
     "fullChargeMultiplier": 1.15,
     "headMultiplier": 3,
     "asset": "machina.glb",
-    "axis": "yforward"
+    "axis": "yforward",
+    "type": "rifle",
+    "scopeRequired": true,
+    "penetrateFullCharge": true,
+    "scopeDelay": 0.2,
+    "chargeTime": 3.3,
+    "chargeDelay": 0.3
   },
   "kunai": {
     "name": "CONNIVER’S KUNAI",
@@ -70,7 +100,10 @@ const FRAG_WEAPONS = {
     "headRatio": 0.3,
     "backstabHeal": 3,
     "asset": "kunai.glb",
-    "axis": "yback"
+    "axis": "yback",
+    "type": "melee",
+    "backstab": true,
+    "meleeRange": 48
   },
   "baby": {
     "name": "BABY FACE’S BLASTER",
@@ -83,7 +116,15 @@ const FRAG_WEAPONS = {
     "reload": 0.7,
     "headRatio": 0.3,
     "asset": "baby_faces_blaster.glb",
-    "axis": "obj"
+    "axis": "obj",
+    "type": "hitscan",
+    "reloadMode": "shell",
+    "reloadAnimation": "shell",
+    "boostPerDamage": 1,
+    "boostLossOnHit": 50,
+    "boostLossOnJump": 75,
+    "boostMinSpeed": 360,
+    "boostMaxSpeed": 520
   },
   "revolver": {
     "name": "REVOLVER",
@@ -96,7 +137,12 @@ const FRAG_WEAPONS = {
     "reload": 1.133,
     "headRatio": 0.3,
     "asset": "revolver.glb",
-    "axis": "yforward"
+    "axis": "yforward",
+    "type": "hitscan",
+    "reloadMode": "magazine",
+    "reloadAnimation": "cylinder",
+    "damageCurve": "revolver",
+    "spread": 0.018
   },
   "ambassador": {
     "name": "AMBASSADOR",
@@ -111,7 +157,14 @@ const FRAG_WEAPONS = {
     "headDamage": 120,
     "headFalloff": 48,
     "asset": "ambassador.glb",
-    "axis": "yforward"
+    "axis": "yforward",
+    "type": "hitscan",
+    "reloadMode": "magazine",
+    "reloadAnimation": "cylinder",
+    "damageCurve": "revolver",
+    "spread": 0.018,
+    "headCooldown": 1,
+    "headRange": 1200
   },
   "shortstop": {
     "name": "SHORTSTOP",
@@ -124,7 +177,11 @@ const FRAG_WEAPONS = {
     "reload": 0.82,
     "headRatio": 0.3,
     "asset": "shortstop.glb",
-    "axis": "yforward"
+    "axis": "yforward",
+    "type": "hitscan",
+    "reloadMode": "magazine",
+    "reloadAnimation": "magazine",
+    "spread": 0.025
   },
   "sniper": {
     "name": "SNIPER RIFLE",
@@ -139,7 +196,13 @@ const FRAG_WEAPONS = {
     "chargeDamage": 100,
     "headMultiplier": 3,
     "asset": "sniper_rifle.glb",
-    "axis": "yforward"
+    "axis": "yforward",
+    "type": "rifle",
+    "scopeRequired": false,
+    "penetrateFullCharge": false,
+    "scopeDelay": 0.2,
+    "chargeTime": 3.3,
+    "chargeDelay": 0.3
   },
   "frontier": {
     "name": "FRONTIER JUSTICE",
@@ -155,7 +218,10 @@ const FRAG_WEAPONS = {
     "miniCritsPerHit": 2,
     "miniCritMultiplier": 1.35,
     "asset": "frontier_justice.glb",
-    "axis": "yforward"
+    "axis": "yforward",
+    "type": "hitscan",
+    "reloadMode": "shell",
+    "reloadAnimation": "shell"
   },
   "flare": {
     "name": "FLARE GUN",
@@ -173,9 +239,11 @@ const FRAG_WEAPONS = {
     "burnDamage": 3,
     "projectileSpeed": 2300,
     "asset": "detonator_flare_gun_from_team_fortress_2.glb",
-    "axis": "auto"
+    "axis": "auto",
+    "type": "projectile",
+    "reloadMode": "shell",
+    "reloadAnimation": "break"
   }
 };
 
-// Shared health pack settings
 const FRAG_PICKUPS = { killsPerPack: 5, heal: 2 };

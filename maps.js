@@ -11,7 +11,7 @@ function fragCombatMap(map, bounds, makeBlock) {
 }
 
 // Endless parkour generation settings.
-const FRAG_PARKOUR = { ahead: 100, gapMin: 2.0, gapMax: 3.4, checkpointEvery: 5 };
+const FRAG_PARKOUR = { ahead: 100, gapMin: 2.0, gapMax: 3.4, checkpointEvery: 8 };
 
 // Freightworks: original two-storey TF2-inspired industrial arena. 130 x 176 world units.
 // Solid structures have explicit bottom/top heights; decorative pieces never block movement.
